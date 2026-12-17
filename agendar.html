@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex"><title>Agendar conversa · Automate 360º</title><style>
+*{box-sizing:border-box}body{margin:0;background:#EEF0F4;font-family:Inter,Arial,Helvetica,sans-serif;color:#161F33}
+.top{background:#161F33;padding:28px 20px 32px;text-align:center}
+.top img{width:150px;height:auto;display:block;margin:0 auto}
+.wrap{max-width:560px;margin:-12px auto 40px;padding:0 16px}
+.card{background:#fff;border-radius:16px;padding:32px 28px;box-shadow:none}
+.bar{width:56px;height:6px;background:#D80073;border-radius:3px;margin-bottom:16px}
+h1{font-size:26px;line-height:1.25;margin:0 0 10px;font-weight:800}
+p.lead{margin:0 0 22px;font-size:15px;line-height:1.55;color:#4A5368}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
+label small{font-weight:400;color:#4A5368}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid #D1D5DB;border-radius:10px;background:#fff;color:#161F33}
+input:focus,select:focus,textarea:focus{outline:2px solid #D80073;outline-offset:0;border-color:#D80073}
+textarea{min-height:88px;resize:vertical}
+.opt{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;margin:8px 0;line-height:1.4}
+.opt input{margin-top:3px;accent-color:#D80073}
+.btn{display:block;width:100%;margin-top:24px;background:#D80073;color:#fff;border:0;border-radius:999px;padding:15px 24px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn:hover{background:#B8005F}
+.note{font-size:12px;line-height:1.5;color:#4A5368;margin-top:16px}
+.foot{text-align:center;font-size:12px;color:#4A5368;margin-top:20px}
+.foot a{color:#D80073;text-decoration:none}
+.hp{position:absolute;left:-9999px}
+</style></head>
+<body>
+<div class="top"><img src="logo-completa-branca.png" alt="Automate 360º"></div>
+<div class="wrap"><div class="card"><div class="bar"></div>
+<h1>Agende a sua conversa de 30 minutos</h1><p class="lead">Sem custo e sem compromisso. Escolha o melhor dia e horário e a Majory confirma com você pelo WhatsApp.</p>
+<form id="f" action="https://n8n-mude.srv2140586.hstgr.cloud/webhook/automate-formularios" method="POST">
+<input type="hidden" name="tipo" value="agendamento">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+<input type="hidden" id="origem" name="origem" value="e-mail-dez26">
+<label for="nome">Seu nome *</label><input type="text" id="nome" name="nome" required>
+<label for="empresa">Empresa *</label><input type="text" id="empresa" name="empresa" required>
+<label for="email">E-mail *</label><input type="email" id="email" name="email" required>
+<label for="wpp">WhatsApp *</label><input type="tel" id="wpp" name="whatsapp" placeholder="(00) 00000-0000" inputmode="tel" autocomplete="tel" required minlength="10" pattern="[0-9 ()+\-]{10,20}" title="Informe o DDD e o número, por exemplo (13) 99999-9999">
+<label for="data">Qual o melhor dia para a nossa conversa? *</label>
+<input type="date" id="data" name="data_preferida" required>
+<label for="turno">Melhor horário *</label>
+<select id="turno" name="turno" required><option value="">Selecione</option><option>Manhã (9h às 12h)</option><option>Tarde (13h às 18h)</option><option>Tanto faz</option></select>
+<p class="note" style="margin-top:8px">Conversas de segunda a sexta. Entre 24/12 e 04/01 estamos em recesso: se escolher uma data nesse período, retornamos a partir de 05/01.</p>
+<input type="hidden" id="periodo" name="periodo">
+<label class="opt" style="margin-top:20px"><input type="checkbox" name="consentimento" value="Sim" required>Concordo em ser contactado pela Automate 360º sobre este pedido.</label>
+<p class="note" id="erro" style="color:#B00020;display:none;margin-top:12px"></p>
+<button class="btn" type="submit">Quero agendar minha conversa</button>
+<p class="note">Prefere começar pelo mini-diagnóstico? <a href="diagnostico.html" id="lnkdiag" style="color:#D80073">Responda em 1 minuto</a>.</p>
+</form>
+</div>
+<div class="foot">Automate 360º · Processos inteligentes. Negócios em evolução.<br><a href="https://instagram.com/automate_360">@automate_360</a></div></div>
+<script>
+(function(){var q=new URLSearchParams(location.search);
+[['empresa','empresa'],['nome','nome'],['email','email']].forEach(function(p){var v=q.get(p[0]),e=document.getElementById(p[1]);if(v&&e)e.value=v;});var o=q.get('origem'),oe=document.getElementById('origem');if(o&&oe)oe.value=o.slice(0,60);var l=document.getElementById('lnkdiag');if(l)l.href='diagnostico.html'+location.search;})();
+
+(function(){
+var f=document.getElementById('f'),d=document.getElementById('data'),er=document.getElementById('erro');
+function iso(x){var m=x.getMonth()+1,dd=x.getDate();return x.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd;}
+var t=new Date();t.setDate(t.getDate()+1);d.min=iso(t);var mx=new Date();mx.setDate(mx.getDate()+90);d.max=iso(mx);
+function msg(t){er.textContent=t;er.style.display=t?'block':'none';}
+f.addEventListener('submit',function(e){
+ msg('');
+  var p=d.value.split('-');var dt=new Date(+p[0],+p[1]-1,+p[2]);var w=dt.getDay();
+ if(w===0||w===6){e.preventDefault();msg('Escolha um dia de segunda a sexta.');d.focus();return;}
+ var br=p[2]+'/'+p[1]+'/'+p[0];
+ document.getElementById('periodo').value=br+' · '+document.getElementById('turno').value;
+});
+})();
+</script>
+</body></html>
