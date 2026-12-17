@@ -27,30 +27,27 @@ textarea{min-height:88px;resize:vertical}
 <div class="top"><img src="logo-completa-branca.png" alt="Automate 360º"></div>
 <div class="wrap"><div class="card"><div class="bar"></div>
 <h1>Seu mini-diagnóstico gratuito</h1><p class="lead">Conte onde a operação mais pesa. Usamos suas respostas para chegar na conversa de 30 minutos já com um primeiro mapeamento.</p>
-<form action="https://formsubmit.co/comercial@automate360.com.br" method="POST">
-<input type="hidden" name="_subject" value="Mini-diagnóstico solicitado · Automate 360º">
-<input type="hidden" name="_next" value="https://devmajory.github.io/formularios/obrigado-diagnostico.html">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
+<form action="https://n8n-mude.srv2140586.hstgr.cloud/webhook/automate-formularios" method="POST">
+<input type="hidden" name="tipo" value="diagnostico">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
-<input type="hidden" name="Origem" value="E-mail boas festas dez/2026">
-<label for="nome">Seu nome *</label><input type="text" id="nome" name="Nome" required>
-<label for="empresa">Empresa *</label><input type="text" id="empresa" name="Empresa" required>
-<label for="email">E-mail *</label><input type="email" id="email" name="E-mail" required>
-<label for="wpp">WhatsApp <small>(opcional)</small></label><input type="tel" id="wpp" name="WhatsApp" placeholder="(00) 00000-0000">
+<input type="hidden" name="origem" value="E-mail boas festas dez/2026">
+<label for="nome">Seu nome *</label><input type="text" id="nome" name="nome" required>
+<label for="empresa">Empresa *</label><input type="text" id="empresa" name="empresa" required>
+<label for="email">E-mail *</label><input type="email" id="email" name="email" required>
+<label for="wpp">WhatsApp <small>(opcional)</small></label><input type="tel" id="wpp" name="whatsapp" placeholder="(00) 00000-0000">
 <label for="porte">Quantas pessoas trabalham na empresa?</label>
-<select id="porte" name="Funcionarios"><option value="">Selecione</option><option>Até 10</option><option>11 a 50</option><option>51 a 200</option><option>Mais de 200</option></select>
+<select id="porte" name="funcionarios"><option value="">Selecione</option><option>Até 10</option><option>11 a 50</option><option>51 a 200</option><option>Mais de 200</option></select>
 <label>Onde a operação mais pesa hoje? <small>(marque quantas quiser)</small></label>
-<label class="opt"><input type="checkbox" name="Onde pesa mais" value="Tarefas manuais e retrabalho">Tarefas manuais e retrabalho</label>
-<label class="opt"><input type="checkbox" name="Onde pesa mais" value="Relatórios e dashboards">Relatórios e dashboards</label>
-<label class="opt"><input type="checkbox" name="Onde pesa mais" value="Sistemas que não conversam">Sistemas que não conversam</label>
-<label class="opt"><input type="checkbox" name="Onde pesa mais" value="Atendimento e WhatsApp">Atendimento e WhatsApp</label>
-<label class="opt"><input type="checkbox" name="Onde pesa mais" value="Prospecção comercial">Prospecção comercial</label>
-<label class="opt"><input type="checkbox" name="Onde pesa mais" value="Uso de IA no dia a dia">Uso de IA no dia a dia</label>
-<label for="desafio">Em uma frase, qual o principal desafio? <small>(opcional)</small></label><textarea id="desafio" name="Principal desafio"></textarea>
+<label class="opt"><input type="checkbox" name="onde_pesa" value="Tarefas manuais e retrabalho">Tarefas manuais e retrabalho</label>
+<label class="opt"><input type="checkbox" name="onde_pesa" value="Relatórios e dashboards">Relatórios e dashboards</label>
+<label class="opt"><input type="checkbox" name="onde_pesa" value="Sistemas que não conversam">Sistemas que não conversam</label>
+<label class="opt"><input type="checkbox" name="onde_pesa" value="Atendimento e WhatsApp">Atendimento e WhatsApp</label>
+<label class="opt"><input type="checkbox" name="onde_pesa" value="Prospecção comercial">Prospecção comercial</label>
+<label class="opt"><input type="checkbox" name="onde_pesa" value="Uso de IA no dia a dia">Uso de IA no dia a dia</label>
+<label for="desafio">Em uma frase, qual o principal desafio? <small>(opcional)</small></label><textarea id="desafio" name="desafio"></textarea>
 <label for="quando">Melhor período para conversar em janeiro</label>
-<select id="quando" name="Periodo"><option>05 a 09/01</option><option>12 a 16/01</option><option>Sem preferência</option></select>
-<label class="opt" style="margin-top:20px"><input type="checkbox" name="Consentimento" value="Sim" required>Concordo em ser contactado pela Automate 360º sobre este pedido.</label>
+<select id="quando" name="periodo"><option>05 a 09/01</option><option>12 a 16/01</option><option>Sem preferência</option></select>
+<label class="opt" style="margin-top:20px"><input type="checkbox" name="consentimento" value="Sim" required>Concordo em ser contactado pela Automate 360º sobre este pedido.</label>
 <button class="btn" type="submit">Quero meu mini-diagnóstico</button>
 <p class="note">É gratuito e leva cerca de 1 minuto. Usamos as informações apenas para preparar a nossa conversa de 30 minutos.</p>
 </form>

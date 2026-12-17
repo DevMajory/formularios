@@ -27,18 +27,15 @@ textarea{min-height:88px;resize:vertical}
 <div class="top"><img src="logo-completa-branca.png" alt="Automate 360º"></div>
 <div class="wrap"><div class="card"><div class="bar"></div>
 <h1>Sem problema, vamos tirar você da lista</h1><p class="lead">Preencha abaixo e deixamos de enviar e-mails da Automate 360º para este endereço.</p>
-<form action="https://formsubmit.co/comercial@automate360.com.br" method="POST">
-<input type="hidden" name="_subject" value="Descadastro · Automate 360º">
-<input type="hidden" name="_next" value="https://devmajory.github.io/formularios/obrigado-descadastro.html">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
+<form action="https://n8n-mude.srv2140586.hstgr.cloud/webhook/automate-formularios" method="POST">
+<input type="hidden" name="tipo" value="descadastro">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
-<input type="hidden" name="Origem" value="E-mail boas festas dez/2026">
-<label for="empresa">Empresa *</label><input type="text" id="empresa" name="Empresa" required>
-<label for="email">Seu e-mail *</label><input type="email" id="email" name="E-mail" required>
-<label for="nome">Seu nome <small>(opcional)</small></label><input type="text" id="nome" name="Nome">
+<input type="hidden" name="origem" value="E-mail boas festas dez/2026">
+<label for="empresa">Empresa *</label><input type="text" id="empresa" name="empresa" required>
+<label for="email">Seu e-mail *</label><input type="email" id="email" name="email" required>
+<label for="nome">Seu nome <small>(opcional)</small></label><input type="text" id="nome" name="nome">
 <label for="motivo">Posso saber o motivo? <small>(opcional)</small></label>
-<select id="motivo" name="Motivo"><option value="">Prefiro não informar</option><option>Não tenho interesse agora</option><option>Já tenho esse tipo de serviço</option><option>Recebi mais de uma vez</option><option>Outro motivo</option></select>
+<select id="motivo" name="motivo"><option value="">Prefiro não informar</option><option>Não tenho interesse agora</option><option>Já tenho esse tipo de serviço</option><option>Recebi mais de uma vez</option><option>Outro motivo</option></select>
 <button class="btn" type="submit">Descadastrar meu e-mail</button>
 <p class="note">Usamos estes dados apenas para atender o seu pedido. Depois dele, não enviaremos novos e-mails para este endereço.</p>
 </form>
