@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex"><title>Mini-diagnóstico · Automate 360º</title><style>
+*{box-sizing:border-box}body{margin:0;background:#EEF0F4;font-family:Inter,Arial,Helvetica,sans-serif;color:#161F33}
+.top{background:#161F33;padding:28px 20px 32px;text-align:center}
+.top img{width:150px;height:auto;display:block;margin:0 auto}
+.wrap{max-width:560px;margin:-12px auto 40px;padding:0 16px}
+.card{background:#fff;border-radius:16px;padding:32px 28px;box-shadow:none}
+.bar{width:56px;height:6px;background:#D80073;border-radius:3px;margin-bottom:16px}
+h1{font-size:26px;line-height:1.25;margin:0 0 10px;font-weight:800}
+p.lead{margin:0 0 22px;font-size:15px;line-height:1.55;color:#4A5368}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
+label small{font-weight:400;color:#4A5368}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid #D1D5DB;border-radius:10px;background:#fff;color:#161F33}
+input:focus,select:focus,textarea:focus{outline:2px solid #D80073;outline-offset:0;border-color:#D80073}
+textarea{min-height:88px;resize:vertical}
+.opt{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;margin:8px 0;line-height:1.4}
+.opt input{margin-top:3px;accent-color:#D80073}
+.btn{display:block;width:100%;margin-top:24px;background:#D80073;color:#fff;border:0;border-radius:999px;padding:15px 24px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn:hover{background:#B8005F}
+.note{font-size:12px;line-height:1.5;color:#4A5368;margin-top:16px}
+.foot{text-align:center;font-size:12px;color:#4A5368;margin-top:20px}
+.foot a{color:#D80073;text-decoration:none}
+.hp{position:absolute;left:-9999px}
+</style></head>
+<body>
+<div class="top"><img src="logo-completa-branca.png" alt="Automate 360º"></div>
+<div class="wrap"><div class="card"><div class="bar"></div>
+<h1>Seu mini-diagnóstico gratuito</h1><p class="lead">Conte onde a operação mais pesa. Usamos suas respostas para chegar na conversa de 30 minutos já com um primeiro mapeamento.</p>
+<form action="https://formsubmit.co/comercial@automate360.com.br" method="POST">
+<input type="hidden" name="_subject" value="Mini-diagnóstico solicitado · Automate 360º">
+<input type="hidden" name="_next" value="https://devmajory.github.io/formularios/obrigado-diagnostico.html">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+<input type="hidden" name="Origem" value="E-mail boas festas dez/2026">
+<label for="nome">Seu nome *</label><input type="text" id="nome" name="Nome" required>
+<label for="empresa">Empresa *</label><input type="text" id="empresa" name="Empresa" required>
+<label for="email">E-mail *</label><input type="email" id="email" name="E-mail" required>
+<label for="wpp">WhatsApp <small>(opcional)</small></label><input type="tel" id="wpp" name="WhatsApp" placeholder="(00) 00000-0000">
+<label for="porte">Quantas pessoas trabalham na empresa?</label>
+<select id="porte" name="Funcionarios"><option value="">Selecione</option><option>Até 10</option><option>11 a 50</option><option>51 a 200</option><option>Mais de 200</option></select>
+<label>Onde a operação mais pesa hoje? <small>(marque quantas quiser)</small></label>
+<label class="opt"><input type="checkbox" name="Onde pesa mais" value="Tarefas manuais e retrabalho">Tarefas manuais e retrabalho</label>
+<label class="opt"><input type="checkbox" name="Onde pesa mais" value="Relatórios e dashboards">Relatórios e dashboards</label>
+<label class="opt"><input type="checkbox" name="Onde pesa mais" value="Sistemas que não conversam">Sistemas que não conversam</label>
+<label class="opt"><input type="checkbox" name="Onde pesa mais" value="Atendimento e WhatsApp">Atendimento e WhatsApp</label>
+<label class="opt"><input type="checkbox" name="Onde pesa mais" value="Prospecção comercial">Prospecção comercial</label>
+<label class="opt"><input type="checkbox" name="Onde pesa mais" value="Uso de IA no dia a dia">Uso de IA no dia a dia</label>
+<label for="desafio">Em uma frase, qual o principal desafio? <small>(opcional)</small></label><textarea id="desafio" name="Principal desafio"></textarea>
+<label for="quando">Melhor período para conversar em janeiro</label>
+<select id="quando" name="Periodo"><option>05 a 09/01</option><option>12 a 16/01</option><option>Sem preferência</option></select>
+<label class="opt" style="margin-top:20px"><input type="checkbox" name="Consentimento" value="Sim" required>Concordo em ser contactado pela Automate 360º sobre este pedido.</label>
+<button class="btn" type="submit">Quero meu mini-diagnóstico</button>
+<p class="note">É gratuito e leva cerca de 1 minuto. Usamos as informações apenas para preparar a nossa conversa de 30 minutos.</p>
+</form>
+</div>
+<div class="foot">Automate 360º · Processos inteligentes. Negócios em evolução.<br><a href="https://instagram.com/automate_360">@automate_360</a></div></div>
+<script>
+(function(){var q=new URLSearchParams(location.search);
+[['empresa','empresa'],['nome','nome'],['email','email']].forEach(function(p){var v=q.get(p[0]),e=document.getElementById(p[1]);if(v&&e)e.value=v;});})();
+</script>
+</body></html>
