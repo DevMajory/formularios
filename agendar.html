@@ -26,7 +26,7 @@ textarea{min-height:88px;resize:vertical}
 <body>
 <div class="top"><img src="logo-completa-branca.png" alt="Automate 360º"></div>
 <div class="wrap"><div class="card"><div class="bar"></div>
-<h1>Agende a sua conversa de 30 minutos</h1><p class="lead">Sem custo e sem compromisso. Escolha o melhor dia e horário e a Majory confirma com você pelo WhatsApp.</p>
+<h1>Agende a sua conversa de 30 minutos</h1><p class="lead">Sem custo e sem compromisso. Conte um pouco do seu cenário e escolha o melhor dia e horário: a Majory confirma com você pelo WhatsApp e chega na conversa já preparada.</p>
 <form id="f" action="https://n8n-mude.srv2140586.hstgr.cloud/webhook/automate-formularios" method="POST">
 <input type="hidden" name="tipo" value="agendamento">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
@@ -35,6 +35,16 @@ textarea{min-height:88px;resize:vertical}
 <label for="empresa">Empresa *</label><input type="text" id="empresa" name="empresa" required>
 <label for="email">E-mail *</label><input type="email" id="email" name="email" required>
 <label for="wpp">WhatsApp *</label><input type="tel" id="wpp" name="whatsapp" placeholder="(00) 00000-0000" inputmode="tel" autocomplete="tel" required minlength="10" pattern="[0-9 ()+\-]{10,20}" title="Informe o DDD e o número, por exemplo (13) 99999-9999">
+<label for="porte">Quantas pessoas trabalham na empresa? *</label>
+<select id="porte" name="funcionarios" required><option value="">Selecione</option><option>Até 10</option><option>11 a 50</option><option>51 a 200</option><option>Mais de 200</option></select>
+<label>Onde a operação mais pesa hoje? * <small>(marque quantas quiser)</small></label>
+<label class="opt"><input type="checkbox" name="onde_pesa" value="Tarefas manuais e retrabalho">Tarefas manuais e retrabalho</label>
+<label class="opt"><input type="checkbox" name="onde_pesa" value="Relatórios e dashboards">Relatórios e dashboards</label>
+<label class="opt"><input type="checkbox" name="onde_pesa" value="Sistemas que não conversam">Sistemas que não conversam</label>
+<label class="opt"><input type="checkbox" name="onde_pesa" value="Atendimento e WhatsApp">Atendimento e WhatsApp</label>
+<label class="opt"><input type="checkbox" name="onde_pesa" value="Prospecção comercial">Prospecção comercial</label>
+<label class="opt"><input type="checkbox" name="onde_pesa" value="Uso de IA no dia a dia">Uso de IA no dia a dia</label>
+<label for="desafio">Conte um pouco sobre os seus desafios *</label><textarea id="desafio" name="desafio" required minlength="10" placeholder="Em poucas palavras: o que mais atrapalha ou toma tempo na sua operação hoje?"></textarea>
 <label for="data">Qual o melhor dia para a nossa conversa? *</label>
 <input type="date" id="data" name="data_preferida" required>
 <label for="turno">Melhor horário *</label>
@@ -44,13 +54,13 @@ textarea{min-height:88px;resize:vertical}
 <label class="opt" style="margin-top:20px"><input type="checkbox" name="consentimento" value="Sim" required>Concordo em ser contactado pela Automate 360º sobre este pedido.</label>
 <p class="note" id="erro" style="color:#B00020;display:none;margin-top:12px"></p>
 <button class="btn" type="submit">Quero agendar minha conversa</button>
-<p class="note">Prefere começar pelo mini-diagnóstico? <a href="diagnostico.html" id="lnkdiag" style="color:#D80073">Responda em 1 minuto</a>.</p>
+<p class="note">É gratuito e leva cerca de 1 minuto. Usamos as informações apenas para preparar a nossa conversa de 30 minutos.</p>
 </form>
 </div>
 <div class="foot">Automate 360º · Processos inteligentes. Negócios em evolução.<br><a href="https://instagram.com/automate_360">@automate_360</a></div></div>
 <script>
 (function(){var q=new URLSearchParams(location.search);
-[['empresa','empresa'],['nome','nome'],['email','email']].forEach(function(p){var v=q.get(p[0]),e=document.getElementById(p[1]);if(v&&e)e.value=v;});var o=q.get('origem'),oe=document.getElementById('origem');if(o&&oe)oe.value=o.slice(0,60);var l=document.getElementById('lnkdiag');if(l)l.href='diagnostico.html'+location.search;})();
+[['empresa','empresa'],['nome','nome'],['email','email']].forEach(function(p){var v=q.get(p[0]),e=document.getElementById(p[1]);if(v&&e)e.value=v;});var o=q.get('origem'),oe=document.getElementById('origem');if(o&&oe)oe.value=o.slice(0,60);})();
 
 (function(){
 var f=document.getElementById('f'),d=document.getElementById('data'),er=document.getElementById('erro');
@@ -59,7 +69,8 @@ var t=new Date();t.setDate(t.getDate()+1);d.min=iso(t);var mx=new Date();mx.setD
 function msg(t){er.textContent=t;er.style.display=t?'block':'none';}
 f.addEventListener('submit',function(e){
  msg('');
-  var p=d.value.split('-');var dt=new Date(+p[0],+p[1]-1,+p[2]);var w=dt.getDay();
+  if(!f.querySelector('input[name=onde_pesa]:checked')){e.preventDefault();msg('Marque pelo menos uma opção em "Onde a operação mais pesa hoje?".');f.querySelector('input[name=onde_pesa]').focus();return;}
+ var p=d.value.split('-');var dt=new Date(+p[0],+p[1]-1,+p[2]);var w=dt.getDay();
  if(w===0||w===6){e.preventDefault();msg('Escolha um dia de segunda a sexta.');d.focus();return;}
  var br=p[2]+'/'+p[1]+'/'+p[0];
  document.getElementById('periodo').value=br+' · '+document.getElementById('turno').value;
